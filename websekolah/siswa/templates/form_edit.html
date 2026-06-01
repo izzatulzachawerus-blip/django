@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Siswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="max-w-3xl mx-auto mt-10 bg-white p-8 rounded-xl shadow">
+
+    <h1 class="text-2xl font-bold mb-2">Edit Siswa</h1>
+    <p class="text-gray-500 mb-6">
+        Halaman daftar siswa-siswa kelas X - HSI Boarding School Purworejo
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Nama -->
+        <label class="block mb-2 font-medium">Nama</label>
+        <input type="text" name="nama" value="{{ siswa.nama }}"
+            class="w-full p-3 border rounded-lg mb-4">
+
+        <!-- Umur -->
+        <label class="block mb-2 font-medium">Umur</label>
+        <input type="number" name="umur" value="{{ siswa.umur }}"
+            class="w-full p-3 border rounded-lg mb-4">
+
+        <!-- Tanggal -->
+        <label class="block mb-2 font-medium">Tanggal Lahir</label>
+        <input type="date" name="tgl_lahir" value="{{ siswa.tgl_lahir }}"
+            class="w-full p-3 border rounded-lg mb-4">
+
+        <!-- Status -->
+        <label class="block mb-2 font-medium">Status Hadir</label>
+        <div class="mb-4">
+            <label class="mr-4">
+                <input type="radio" name="status_hadir" value="hadir"
+                {% if siswa.status_hadir == 'hadir' %}checked{% endif %}>
+                Hadir
+            </label>
+
+            <label>
+                <input type="radio" name="status_hadir" value="tidak_hadir"
+                {% if siswa.status_hadir == 'tidak_hadir' %}checked{% endif %}>
+                Tidak Hadir
+            </label>
+        </div>
+
+        <!-- Nilai -->
+        <label class="block mb-2 font-medium">Nilai Akhir</label>
+        <input type="text" name="nilai_akhir" value="{{ siswa.nilai_akhir }}"
+            class="w-full p-3 border rounded-lg mb-6">
+
+        <!-- Button -->
+        <div class="flex gap-3">
+            <button type="submit"
+                class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
+                Update Data
+            </button>
+
+            <a href="{% url 'siswa_list' %}"
+                class="bg-gray-300 px-5 py-2 rounded-lg hover:bg-gray-400">
+                Batal
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
